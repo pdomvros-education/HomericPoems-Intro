@@ -648,6 +648,149 @@
             to { opacity: 1; }
         }
 
+
+
+        .page-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0 0 28px 0;
+        }
+
+        .smartboard-btn {
+            background: #ff007f;
+            color: #fff;
+        }
+
+        .utility-btn {
+            background: #fff;
+        }
+
+        .btn:focus-visible,
+        .recap-btn:focus-visible,
+        .list-btn:focus-visible,
+        .theme-btn:focus-visible,
+        .collapsible-toggle:focus-visible,
+        .controls-bar button:focus-visible,
+        .flip-card:focus-visible {
+            outline: 4px solid #111;
+            outline-offset: 4px;
+        }
+
+        .flip-card {
+            touch-action: manipulation;
+        }
+
+        .flip-card:focus-visible .flip-card-front {
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.9), 6px 6px 0 #111;
+        }
+
+        .controls-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 110px;
+            padding: 12px 18px;
+            border: 3px solid #111;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 4px 4px 0 #111;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .smartboard-hint {
+            display: none;
+            margin-top: 14px;
+            background: #111;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        body.smartboard-mode {
+            font-size: 1.08rem;
+        }
+
+        body.smartboard-mode .main-container {
+            max-width: 1320px;
+            padding: 36px 28px;
+        }
+
+        body.smartboard-mode .hero-text h1 {
+            font-size: clamp(2.9rem, 5vw, 4.2rem);
+        }
+
+        body.smartboard-mode .hero-text p,
+        body.smartboard-mode p,
+        body.smartboard-mode li,
+        body.smartboard-mode .modern-text,
+        body.smartboard-mode .slide-card p,
+        body.smartboard-mode .slide-card li {
+            font-size: 1.18rem;
+            line-height: 1.75;
+        }
+
+        body.smartboard-mode .collapsible-toggle {
+            padding: 34px 36px;
+        }
+
+        body.smartboard-mode .collapsible-toggle h2 {
+            font-size: 1.95rem;
+        }
+
+        body.smartboard-mode .toggle-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 1.55rem;
+        }
+
+        body.smartboard-mode .grid-container {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        body.smartboard-mode .flip-card {
+            min-height: 280px;
+        }
+
+        body.smartboard-mode .flip-card.tall {
+            min-height: 315px;
+        }
+
+        body.smartboard-mode .flip-card-front {
+            font-size: 1.4rem;
+        }
+
+        body.smartboard-mode .flip-card-back {
+            font-size: 1.1rem;
+        }
+
+        body.smartboard-mode .btn,
+        body.smartboard-mode .recap-btn,
+        body.smartboard-mode .list-btn,
+        body.smartboard-mode .theme-btn,
+        body.smartboard-mode .controls-bar button,
+        body.smartboard-mode .close-recap-btn {
+            font-size: 1.18rem;
+            padding: 14px 26px;
+        }
+
+        body.smartboard-mode .slide-card {
+            width: min(1120px, 100%);
+            padding: 40px;
+        }
+
+        body.smartboard-mode .slide-card h3 {
+            font-size: 2rem;
+        }
+
+        body.smartboard-mode .smartboard-hint {
+            display: inline-block;
+        }
+
         @media (max-width: 820px) {
             .main-container {
                 padding: 24px 14px;
@@ -712,6 +855,80 @@
                 font-size: 1.3rem;
             }
         }
+
+
+        @media (max-width: 640px) {
+            .main-container {
+                padding: 18px 10px;
+            }
+
+            header {
+                padding: 18px;
+                border-radius: 16px;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(1.85rem, 8vw, 2.35rem);
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .header-buttons,
+            .page-tools {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn,
+            .recap-btn,
+            .list-btn,
+            .theme-btn,
+            .page-tools .btn,
+            .controls-bar button,
+            .controls-status,
+            .close-recap-btn {
+                width: 100%;
+                min-height: 54px;
+                font-size: 1rem;
+            }
+
+            .collapsible-toggle {
+                padding: 18px;
+                align-items: flex-start;
+            }
+
+            .collapsible-toggle h2 {
+                font-size: 1.1rem;
+                line-height: 1.35;
+            }
+
+            .collapsible-content {
+                padding: 0 18px 20px 18px;
+            }
+
+            .ancient-box,
+            .quote-box,
+            .slide-card {
+                padding: 18px;
+            }
+
+            .slide {
+                padding: 86px 12px 12px 12px;
+            }
+
+            .controls-bar {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .logo-box,
+            .logo-overlay {
+                align-self: center;
+            }
+        }
+
     </style>
 </head>
 <body class="theme-cyan">
@@ -738,6 +955,13 @@
             <div class="logo-fallback" style="display:none;">ΟΜΗΡΙΚΑ<br>ΕΠΗ</div>
         </div>
     </header>
+
+    <div class="page-tools" aria-label="Εργαλεία προβολής και πλοήγησης">
+        <button id="smartboardToggle" class="btn smartboard-btn" type="button" aria-pressed="false">Smartboard Mode 🖥️</button>
+        <button id="openAllBtn" class="btn utility-btn" type="button">Άνοιγμα όλων 📂</button>
+        <button id="closeAllBtn" class="btn utility-btn" type="button">Κλείσιμο όλων 📁</button>
+    </div>
+
 
     <section class="cyan-section open" id="section-1">
         <button class="collapsible-toggle" type="button" aria-expanded="true">
@@ -770,28 +994,28 @@
         </button>
         <div class="collapsible-content">
             <div class="grid-container">
-                <div class="flip-card tall" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card tall" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Ηρωικό έπος</div>
                         <div class="flip-card-back">Έπος που παρουσιάζει κατορθώματα ηρώων και τη δράση των θεών.</div>
                     </div>
                 </div>
 
-                <div class="flip-card tall" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card tall" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Νόστος</div>
                         <div class="flip-card-back">Η επιστροφή κάποιου στην πατρίδα του ύστερα από περιπέτειες.</div>
                     </div>
                 </div>
 
-                <div class="flip-card tall" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card tall" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Μήνις</div>
                         <div class="flip-card-back">Δυνατός και βαθύς θυμός, όχι ένα απλό νεύρο.</div>
                     </div>
                 </div>
 
-                <div class="flip-card tall" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card tall" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Ραψωδία</div>
                         <div class="flip-card-back">Μεγάλη ενότητα ενός έπους. Τα ομηρικά έπη χωρίστηκαν σε 24 ραψωδίες.</div>
@@ -860,43 +1084,43 @@
         </button>
         <div class="collapsible-content">
             <div class="grid-container">
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Κεντρικό θέμα</div>
                         <div class="flip-card-back">Ο νόστος, δηλαδή η επιστροφή του Οδυσσέα στην Ιθάκη.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Κεντρικός ήρωας</div>
                         <div class="flip-card-back">Ο Οδυσσέας, βασιλιάς της Ιθάκης.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Έκταση</div>
                         <div class="flip-card-back">12.110 στίχοι.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Ραψωδίες</div>
                         <div class="flip-card-back">24 ραψωδίες, που δηλώνονται με μικρά γράμματα.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Χρόνος δράσης</div>
                         <div class="flip-card-back">41 ημέρες από τη βασική αφήγηση του έπους.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Συνολική απουσία του ήρωα</div>
                         <div class="flip-card-back">20 χρόνια: 10 χρόνια πόλεμος + 10 χρόνια περιπλάνηση.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Τόνος του έργου</div>
                         <div class="flip-card-back">Περιπετειώδης, θαλασσινός και πιο οικογενειακός από της Ιλιάδας.</div>
@@ -925,43 +1149,43 @@
         </button>
         <div class="collapsible-content">
             <div class="grid-container">
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Κεντρικό θέμα</div>
                         <div class="flip-card-back">Η μήνις, δηλαδή ο πολύ δυνατός θυμός του Αχιλλέα.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Κεντρικός ήρωας</div>
                         <div class="flip-card-back">Ο Αχιλλέας.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Έκταση</div>
                         <div class="flip-card-back">15.693 στίχοι.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Ραψωδίες</div>
                         <div class="flip-card-back">24 ραψωδίες, που δηλώνονται με κεφαλαία γράμματα.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Χρόνος δράσης</div>
                         <div class="flip-card-back">51 ημέρες από τον τελευταίο χρόνο του πολέμου.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Πλαίσιο</div>
                         <div class="flip-card-back">Ο δεκάχρονος Τρωικός πόλεμος στην πεδιάδα της Τροίας.</div>
                     </div>
                 </div>
-                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                <div class="flip-card" tabindex="0" role="button" aria-label="Κάρτα που αναστρέφεται">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">Τέλος του έπους</div>
                         <div class="flip-card-back">Ο θάνατος και η ταφή του Έκτορα, όχι η άλωση της Τροίας.</div>
@@ -1143,6 +1367,8 @@
         </div>
 
         <div class="controls-bar">
+            <button id="prevBtn">⬅ Προηγούμενη</button>
+            <div id="slideCounter" class="controls-status" aria-live="polite">1 / 6</div>
             <button id="zoomBtn">🔍 Μεγέθυνση</button>
             <button id="nextBtn">Επόμενη ➔</button>
         </div>
@@ -1153,85 +1379,141 @@
     const recapModal = document.getElementById('recapModal');
     const openRecapBtn = document.getElementById('openRecapBtn');
     const closeRecapBtn = document.getElementById('closeRecapBtn');
-
-    openRecapBtn.addEventListener('click', () => {
-        recapModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-
-    closeRecapBtn.addEventListener('click', () => {
-        recapModal.classList.remove('active');
-        document.body.style.overflow = 'auto';
-    });
+    const smartboardToggle = document.getElementById('smartboardToggle');
+    const openAllBtn = document.getElementById('openAllBtn');
+    const closeAllBtn = document.getElementById('closeAllBtn');
 
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
     const container = document.getElementById('carousel');
     const zoomBtn = document.getElementById('zoomBtn');
+    const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const collapsibleButtons = document.querySelectorAll('.collapsible-toggle');
+    const flipCards = document.querySelectorAll('.flip-card');
     let isZoomed = false;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
-    function nextSlide() {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
+    function openRecap() {
+        recapModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        updateSlideDisplay();
+    }
 
-        if (isZoomed) {
-            toggleZoom();
-        }
+    function closeRecap() {
+        recapModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
 
+    function updateSlideDisplay() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
         container.scrollTop = 0;
         container.scrollLeft = 0;
     }
 
-    function toggleZoom() {
-        isZoomed = !isZoomed;
-        if (isZoomed) {
-            container.classList.add('zoomed');
-            zoomBtn.innerHTML = '🔍 Σμίκρυνση';
-        } else {
-            container.classList.remove('zoomed');
-            zoomBtn.innerHTML = '🔍 Μεγέθυνση';
-        }
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        if (isZoomed) toggleZoom(false);
+        updateSlideDisplay();
     }
 
-    nextBtn.addEventListener('click', nextSlide);
-    zoomBtn.addEventListener('click', toggleZoom);
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        if (isZoomed) toggleZoom(false);
+        updateSlideDisplay();
+    }
 
-    document.addEventListener('keydown', (e) => {
-        if (!recapModal.classList.contains('active')) return;
-        if (e.key === 'ArrowRight') nextSlide();
-        if (e.key === 'Escape') {
-            recapModal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
+    function toggleZoom(forceState) {
+        isZoomed = typeof forceState === 'boolean' ? forceState : !isZoomed;
+        container.classList.toggle('zoomed', isZoomed);
+        zoomBtn.innerHTML = isZoomed ? '🔍 Σμίκρυνση' : '🔍 Μεγέθυνση';
+        container.scrollTop = 0;
+        container.scrollLeft = 0;
+    }
+
+    function setSectionState(section, shouldOpen) {
+        const button = section.querySelector('.collapsible-toggle');
+        const icon = section.querySelector('.toggle-icon');
+        section.classList.toggle('open', shouldOpen);
+        button.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        icon.textContent = shouldOpen ? '−' : '+';
+    }
+
+    openRecapBtn.addEventListener('click', openRecap);
+    closeRecapBtn.addEventListener('click', closeRecap);
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    zoomBtn.addEventListener('click', () => toggleZoom());
+
+    smartboardToggle.addEventListener('click', () => {
+        const enabled = document.body.classList.toggle('smartboard-mode');
+        smartboardToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        smartboardToggle.textContent = enabled ? 'Κανονική προβολή 📘' : 'Smartboard Mode 🖥️';
     });
 
-    const collapsibleButtons = document.querySelectorAll('.collapsible-toggle');
+    openAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('section').forEach((section) => setSectionState(section, true));
+    });
+
+    closeAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('section').forEach((section) => setSectionState(section, false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (recapModal.classList.contains('active')) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'Escape') closeRecap();
+            return;
+        }
+    });
 
     collapsibleButtons.forEach((button) => {
         button.addEventListener('click', () => {
             const section = button.closest('section');
-            const icon = button.querySelector('.toggle-icon');
-            const isOpen = section.classList.toggle('open');
-            button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            icon.textContent = isOpen ? '−' : '+';
+            const isOpen = !section.classList.contains('open');
+            setSectionState(section, isOpen);
         });
     });
 
-    const themeButtons = document.querySelectorAll('.theme-btn');
-
-    function setTheme(theme) {
-        document.body.classList.remove('theme-cyan', 'theme-green');
-        document.body.classList.add(`theme-${theme}`);
-        themeButtons.forEach((btn) => {
-            btn.classList.toggle('active', btn.dataset.theme === theme);
+    flipCards.forEach((card) => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('is-flipped');
         });
-    }
 
-    themeButtons.forEach((button) => {
-        button.addEventListener('click', () => setTheme(button.dataset.theme));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.classList.toggle('is-flipped');
+            }
+        });
     });
+
+    slides.forEach((slide) => {
+        const content = slide.querySelector('.slide-card');
+        content.addEventListener('click', () => {
+            if (!isZoomed) nextSlide();
+        });
+    });
+
+    container.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    container.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const delta = touchEndX - touchStartX;
+        if (Math.abs(delta) < 40 || isZoomed) return;
+        if (delta < 0) nextSlide();
+        if (delta > 0) prevSlide();
+    }, { passive: true });
+
+    updateSlideDisplay();
 </script>
 </body>
 </html>
